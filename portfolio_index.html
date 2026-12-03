@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kushal Patil</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a senior data scientist's portfolio, confident and exact
+   IDEA an optimization plate: the feasible region of an integer program, solved live
+   PICTURE full-bleed night-blue band with an interactive integer program; every case study carries its own small true-scale figure
+   COLOUR night #0f1d24 band, white ground, ink #121212, red #e3120b for optima and results, slate #2e6f8e, pale #e3ecf0 panels
+   TYPE Source Serif 4 600 display + Inter
+   LAYOUT hero band: name top-left, plate full width, figures in a row beneath; case studies as problem/approach/result rows beside a figure; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d161b);--ink:light-dark(#121212,#e8edf0);--mute:light-dark(#4a5560,#a3b1ba);--red:light-dark(#e3120b,#ff5a4f);--slate:light-dark(#2e6f8e,#7fb6d1);--panel:light-dark(#e3ecf0,#16232a);--rule:light-dark(#c9d3d8,#2b3a42);--night:#0f1d24;--nink:#eef3f5;--nmute:#9fb3bd}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;letter-spacing:-.02em;line-height:1.08;text-wrap:balance;margin:0}
+a{color:var(--slate);text-underline-offset:3px}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:var(--night);color:var(--nink);border-bottom:1px solid #24363f;padding-inline:max(5vw,16px)}
+.nav .wrap{display:flex;align-items:center;gap:8px 22px;min-height:52px;flex-wrap:wrap}
+.nav .me{font-weight:600;margin-right:auto;display:flex;align-items:center;gap:10px}
+.nav .me i{width:12px;height:12px;background:var(--red);display:inline-block}
+.nav a{color:var(--nink);text-decoration:none;font-size:15px;padding:12px 0}
+.nav a:hover,.nav a:focus-visible{text-decoration:underline}
+@media(max-width:560px){.nav .links{display:none}}
+</style>
+<nav class="nav" aria-label="Sections"><div class="wrap">
+  <span class="me"><i aria-hidden="true"></i>Kushal Patil</span>
+  <span class="links"><a href="#demos">Demos</a> &nbsp; <a href="#work">Work</a> &nbsp; <a href="#about">Experience</a> &nbsp; <a href="#contact">Contact</a></span>
+</div></nav>
+
+<style>
+.hero{background:var(--night);color:var(--nink)}
+.hero .wrap{display:grid;gap:22px}
+.hero h1{font-size:clamp(42px,6.4vw,76px)}
+.hero .role{font-size:clamp(18px,2vw,22px);color:var(--nmute);margin:12px 0 0;max-width:58ch}
+.hero .role b{color:var(--nink);font-weight:500}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 40px;align-items:end}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid #3a5260;color:var(--nink)}
+.btn.p{background:var(--red);border-color:var(--red);color:#fff}
+.btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.fig{position:relative;min-height:380px;background:#132630;border:1px solid #24363f}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig svg text{font:14px Inter,sans-serif;fill:var(--nink);paint-order:stroke;stroke:#132630;stroke-width:4px}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;font-size:15px;color:var(--nmute)}
+.ctl label{color:var(--nink);font-weight:500}
+.ctl output{color:var(--nink);font-variant-numeric:tabular-nums;min-width:15ch}
+input[type=range]{-webkit-appearance:none;appearance:none;width:min(320px,100%);height:44px;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:4px;background:#3a5260}
+input[type=range]::-moz-range-track{height:4px;background:#3a5260}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-9px;background:var(--red);border:3px solid var(--night);border-radius:50%}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;background:var(--red);border:3px solid var(--night);border-radius:50%}
+input[type=range]:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 28px}
+.num{border-top:1px solid #3a5260;padding-top:12px}
+.num:first-child{border-top:3px solid var(--red)}
+.num b{display:block;font:600 clamp(28px,3.4vw,44px)/1.05 "Source Serif 4",Georgia,serif;white-space:nowrap}
+.num:first-child b{color:#ff5a4f}
+.num span{font-size:15px;color:var(--nmute)}
+@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}.nums{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px}.fig{min-height:300px}}
+</style>
+<header class="band hero"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>Kushal Patil</h1>
+      <p class="role"><b>Data scientist in applied ML and mathematical optimization.</b> I build the pricing models, LLM agents and simulations that large financial decisions run on, currently at CVS Health.</p>
+    </div>
+    <div class="cta">
+      <a class="btn p" href="#work">See the work</a>
+      <a class="btn" href="#contact">Get in touch</a>
+    </div>
+  </div>
+  <div class="fig" role="img" aria-label="An integer program: integer points inside a constraint region and the objective line touching the optimal point"><svg id="ps"></svg></div>
+  <div class="ctl">
+    <label for="ang">Turn the objective</label>
+    <input type="range" id="ang" min="-60" max="200" value="32" aria-describedby="angout">
+    <output id="angout"></output>
+    <span>The best feasible integer point moves as priorities change. That is the core of my day job, at ~3M variables and ~35M constraints.</span>
+  </div>
+  <div class="nums">
+    <div class="num"><b>~$20M</b><span>margin from pricing strategies I implemented in production models</span></div>
+    <div class="num"><b>3M × 35M</b><span>variables × constraints in the Gurobi pricing models I maintain</span></div>
+    <div class="num"><b>13×</b><span>more frequent optimization for 3,000+ clients</span></div>
+    <div class="num"><b>95M+</b><span>members on the PBM network these prices apply to</span></div>
+  </div>
+</div></header>
+
+<style>
+.sec h2{font-size:clamp(30px,3.8vw,44px);margin-bottom:8px}
+.lede{color:var(--mute);margin:0 0 10px;max-width:64ch}
+.case{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px 56px;border-top:1px solid var(--rule);padding:30px 0}
+.case:first-of-type{border-top:3px solid var(--ink)}
+.case h3{font-size:clamp(24px,2.6vw,30px);margin-bottom:6px}
+.where{font-size:14px;color:var(--slate);font-weight:600;margin:0 0 14px}
+.pa{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 18px;margin:0}
+.pa dt{font-size:14px;font-weight:600;color:var(--mute);padding-top:2px;min-width:5.5em}
+.pa dd{margin:0}
+.pa dd.r{font-weight:500}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.tags span{font-size:13px;background:var(--panel);padding:3px 9px;border-radius:3px}
+.side{background:var(--panel);padding:20px;align-self:start}
+.side h4{margin:0 0 12px;font:600 15px/1.35 Inter,sans-serif}
+.side p.n{font-size:13px;color:var(--mute);margin:10px 0 0}
+@media(max-width:800px){.case{grid-template-columns:minmax(0,1fr)}.pa{grid-template-columns:minmax(0,1fr)}.pa dt{padding-top:6px}}
+.ticks{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:10px 12px;align-items:center;font-size:14px}
+.ticks .row{display:flex;gap:2px;height:22px}
+.ticks .row i{flex:1;background:transparent}
+.ticks .row i.on{background:var(--slate)}
+.ticks .row.now i.on{background:var(--red)}
+.bars{display:grid;grid-template-columns:minmax(0,7em) minmax(0,1fr) max-content;gap:10px 12px;align-items:center;font-size:14px}
+.bars .t{height:22px;background:color-mix(in srgb,var(--slate) 18%,transparent)}
+.bars .t b{display:block;height:100%;background:var(--slate)}
+.bars .t b.hot{background:var(--red)}
+.bars .v{white-space:nowrap;font-weight:600;font-variant-numeric:tabular-nums}
+.grid10{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;margin-top:16px}
+.grid10 i{aspect-ratio:1;border:1.5px solid var(--slate)}
+.grid10 i.on{background:var(--red);border-color:var(--red)}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.flow .st{font-size:14px;font-weight:500;padding:6px 10px;border:1px solid var(--rule);background:var(--bg);white-space:nowrap}
+.flow .st.ai{border-color:var(--slate);color:var(--slate)}
+.flow .st.hu{background:var(--red);border-color:var(--red);color:#fff}
+.flow .ar{color:var(--mute);font-size:14px}
+.funnel{display:grid;gap:6px}
+.funnel div{display:flex;justify-content:space-between;gap:12px;padding:10px 14px;background:var(--slate);color:#fff;font-size:15px;margin-inline:auto;width:100%}
+.funnel div:nth-child(2){width:78%;background:color-mix(in srgb,var(--slate) 75%,var(--ink))}
+.funnel div:nth-child(3){width:56%;background:var(--red)}
+.funnel b{white-space:nowrap}
+</style>
+<main>
+<style>
+.demos{border-bottom:1px solid var(--rule)}
+.demos h2{font-size:clamp(30px,3.8vw,44px);margin-bottom:8px}
+.demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:24px 48px;border-top:3px solid var(--ink);padding:26px 0 34px}
+.demo h3{font-size:clamp(22px,2.4vw,28px);margin-bottom:8px}
+.demo p{margin:0 0 12px;max-width:60ch}
+.note{font-size:13px;color:var(--mute)}
+.ctrls{display:grid;gap:14px;margin-top:14px}
+.ctrls label{display:flex;justify-content:space-between;gap:12px;font-weight:500;font-size:15px}
+.ctrls output{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.ctrls input[type=range]{width:100%;height:36px}
+.ctrls input[type=range]::-webkit-slider-runnable-track{background:var(--rule)}
+.ctrls input[type=range]::-moz-range-track{background:var(--rule)}
+.ctrls input[type=range]::-webkit-slider-thumb{border-color:var(--bg)}
+.ctrls input[type=range]:focus-visible{outline:2px solid var(--slate)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chip{min-height:44px;padding:0 14px;font:500 15px Inter,sans-serif;background:var(--bg);color:var(--ink);border:1px solid var(--rule);cursor:pointer}
+.chip:hover{border-color:var(--slate)}
+.chip:focus-visible{outline:2px solid var(--slate);outline-offset:2px}
+.chip.p{background:var(--red);border-color:var(--red);color:#fff}
+.chip:disabled{opacity:.45;cursor:default}
+.res{background:var(--panel);padding:20px;align-self:start}
+.stack{display:flex;height:58px;margin:8px 0 6px}
+.stack div{height:100%;transition:width .25s;display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:600;overflow:hidden;white-space:nowrap}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin-bottom:16px}
+.key i{display:inline-block;width:11px;height:11px;margin-right:6px;vertical-align:-1px}
+.out3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.out3 div{border-top:1px solid var(--rule);padding-top:8px}
+.out3 b{display:block;font:600 clamp(22px,2.4vw,30px)/1.1 "Source Serif 4",Georgia,serif;white-space:nowrap;font-variant-numeric:tabular-nums}
+.out3 span{font-size:14px;color:var(--mute)}
+.yr{margin-top:14px;font-size:15px}
+.yr b{font-variant-numeric:tabular-nums}
+@media(max-width:820px){.demo{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.out3{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band demos" id="demos"><div class="wrap">
+  <h2>Try it</h2>
+  <p class="lede">A small working model of the kind of pricing I build. It uses sample numbers, not CVS data or formulas.</p>
+
+  <div class="demo">
+    <div>
+      <h3>Cost-plus drug pricing</h3>
+      <p>Under a cost-plus model, each price is built up from what the drug actually costs. Change the inputs and watch who earns what, per prescription and across a year of claims.</p>
+      <div class="ctrls">
+        <label for="acq">Drug acquisition cost <output id="acqo"></output></label>
+        <input type="range" id="acq" min="1" max="200" step="1" value="12">
+        <label for="mk">Pharmacy markup <output id="mko"></output></label>
+        <input type="range" id="mk" min="0" max="30" step="0.5" value="10">
+        <label for="df">Dispensing fee <output id="dfo"></output></label>
+        <input type="range" id="df" min="0" max="15" step="0.25" value="10">
+        <label for="pf">PBM fee per claim <output id="pfo"></output></label>
+        <input type="range" id="pf" min="0" max="10" step="0.25" value="2">
+        <label for="vol">Claims per year <output id="volo"></output></label>
+        <input type="range" id="vol" min="1" max="400" step="1" value="50">
+      </div>
+      <div class="chips" role="group" aria-label="Presets">
+        <button class="chip" type="button" data-p="12,10,10,2,50">Common generic</button>
+        <button class="chip" type="button" data-p="3,10,10,2,50">Very cheap generic</button>
+        <button class="chip" type="button" data-p="180,6,12,4,5">High-cost drug</button>
+      </div>
+    </div>
+    <div class="res" aria-live="polite">
+      <strong>What the client pays per prescription</strong>
+      <div class="stack" id="stk"></div>
+      <div class="key" id="key"></div>
+      <div class="out3">
+        <div><b id="cp"></b><span>client pays</span></div>
+        <div><b id="ph"></b><span>pharmacy earns</span></div>
+        <div><b id="pb"></b><span>PBM earns</span></div>
+      </div>
+      <p class="yr" id="yr"></p>
+      <p class="note">Notice how fixed fees dominate the price of a cheap generic while the markup dominates an expensive drug. Pricing models have to hold up at both ends.</p>
+    </div>
+  </div>
+
+</div></section>
+
+<section class="band sec" id="work"><div class="wrap">
+  <h2>Selected work</h2>
+  <p class="lede">Problems where a model’s output became a business decision. CVS work is described only at a public, non-confidential level.</p>
+
+  <article class="case">
+    <div>
+      <h3>Pricing optimization at PBM scale</h3>
+      <p class="where">CVS Health · Data Scientist, PBM Pricing Analytics · 2024–present</p>
+      <dl class="pa">
+        <dt>Problem</dt><dd>Set generic prescription drug prices across a network serving 95M+ members and 1M+ daily claims, while honouring client guarantees, pharmacy contracts and regulation.</dd>
+        <dt>Approach</dt><dd>Mixed-integer programs in Python and Gurobi at ~3M variables and ~35M constraints. Implemented CVS’s TrueCost (drug-level, acquisition-cost client pricing) and CostVantage (cost-plus pharmacy reimbursement) strategies as objectives and constraints. Led the Streamlit, FastAPI and BigQuery application the business uses to approve each client run.</dd>
+        <dt>Result</dt><dd class="r">~$20M in margin, and optimization for 3,000+ clients moved from quarterly to weekly.</dd>
+      </dl>
+      <div class="tags"><span>MIP</span><span>Gurobi</span><span>Python</span><span>BigQuery</span><span>FastAPI</span><span>Streamlit</span></div>
+    </div>
+    <aside class="side">
+      <h4>Optimization runs per client, per year</h4>
+      <div class="ticks" id="cad"></div>
+      <p class="n">Each mark is one run. Quarterly gave 4; weekly gives 52.</p>
+    </aside>
+  </article>
+
+  <article class="case">
+    <div>
+      <h3>Multi-agent LLM pricing system</h3>
+      <p class="where">CVS Health · pilot</p>
+      <dl class="pa">
+        <dt>Problem</dt><dd>Analysts spent about two hours per run hand-configuring ~400 solver parameters.</dd>
+        <dt>Approach</dt><dd>Four LLM agents in LangGraph, for setup, debugging, review and execution, propose configurations from historical outcomes and call Gurobi as a tool. A person approves every solver run before it executes.</dd>
+        <dt>Result</dt><dd class="r">Setup cut from ~2 hours to ~15 minutes per run; matched or beat the analyst baseline’s projected margin in 6 of 10 pilot runs.</dd>
+      </dl>
+      <div class="tags"><span>LangGraph</span><span>Multi-agent</span><span>Tool calling</span><span>LLM evaluation</span><span>Human-in-the-loop</span></div>
+    </div>
+    <aside class="side">
+      <h4>Workflow</h4>
+      <div class="flow" id="flow"></div>
+      <h4 style="margin-top:20px">Setup time per run</h4>
+      <div class="bars" id="setup"></div>
+      <div class="grid10" id="g10" role="img" aria-label="6 of 10 pilot runs matched or beat the analyst baseline"></div>
+      <p class="n">Pilot runs that matched or beat the analyst baseline: 6 of 10.</p>
+    </aside>
+  </article>
+
+  <article class="case">
+    <div>
+      <h3>P&amp;L simulation of a new pricing strategy</h3>
+      <p class="where">CVS Health · confidential initiative</p>
+      <dl class="pa">
+        <dt>Problem</dt><dd>Leadership needed to know what a proposed pricing strategy would do to P&amp;L before committing to it.</dd>
+        <dt>Approach</dt><dd>On a four-person team reporting directly to an EVP, simulated the strategy’s financial impact on both clients and pharmacies across pricing scenarios.</dd>
+        <dt>Result</dt><dd class="r">Informed an executive go/no-go decision; recognized with the Vibrancy Award across CVS’s enterprise Analytics &amp; Behavior Change organization.</dd>
+      </dl>
+      <div class="tags"><span>Simulation</span><span>Scenario modeling</span><span>Financial analytics</span></div>
+    </div>
+    <aside class="side">
+      <h4>Two sides of every price</h4>
+      <div class="flow"><span class="st ai">Client P&amp;L</span><span class="ar">←</span><span class="st hu">Pricing scenario</span><span class="ar">→</span><span class="st ai">Pharmacy P&amp;L</span></div>
+      <p class="n">Each scenario was scored on both sides before it reached the EVP.</p>
+    </aside>
+  </article>
+
+  <article class="case">
+    <div>
+      <h3>NLP on ~4M support messages</h3>
+      <p class="where">McKinsey &amp; Company · Data Science Co-op · 2022</p>
+      <dl class="pa">
+        <dt>Problem</dt><dd>IT analysts were routing a flood of support issues by hand.</dd>
+        <dt>Approach</dt><dd>Python topic modeling across ~4M Slack messages, plus Snowflake and dbt incident-analytics models and operational KPIs for recurring outages.</dd>
+        <dt>Result</dt><dd class="r">65 pain points across 38 themes, automated bot answers, 67% less manual routing and 21% faster incident resolution.</dd>
+      </dl>
+      <div class="tags"><span>NLP</span><span>Topic modeling</span><span>Snowflake</span><span>dbt</span></div>
+    </div>
+    <aside class="side">
+      <h4>From messages to fixes</h4>
+      <div class="funnel"><div><span>Slack messages</span><b>~4M</b></div><div><span>Themes</span><b>38</b></div><div><span>Pain points</span><b>65</b></div></div>
+      <h4 style="margin-top:20px">Reduction</h4>
+      <div class="bars" id="mck"></div>
+    </aside>
+  </article>
+
+  <article class="case">
+    <div>
+      <h3>Anomaly detection, forecasting and finance data</h3>
+      <p class="where">AlixPartners · Senior Data Analyst, Strategic Finance · 2023–2024 &nbsp;|&nbsp; CVS Health</p>
+      <dl class="pa">
+        <dt>AlixPartners</dt><dd>Autoencoder framework in Vertex AI and BigQuery that scores cash receipts and flags irregular ones for review; a BigQuery semantic layer unifying revenue, utilization, receivables and pipeline data; SQL utilization forecasts for capacity planning.</dd>
+        <dt>CVS</dt><dd>Forecasts and classification models that flag pricing anomalies, and backtests comparing projected with actual financial outcomes to inform each optimization cycle.</dd>
+      </dl>
+      <div class="tags"><span>Autoencoders</span><span>Vertex AI</span><span>Forecasting</span><span>Backtesting</span><span>SQL</span></div>
+    </div>
+    <aside class="side">
+      <h4>The loop</h4>
+      <div class="flow"><span class="st ai">Forecast</span><span class="ar">→</span><span class="st">Optimize</span><span class="ar">→</span><span class="st">Actuals</span><span class="ar">→</span><span class="st hu">Backtest</span><span class="ar">↺</span></div>
+      <p class="n">Every pricing cycle is checked against what actually happened.</p>
+    </aside>
+  </article>
+
+  <article class="case">
+    <div>
+      <h3>Production ML for financial services and healthcare</h3>
+      <p class="where">Markytics · Data Scientist · 2019–2021</p>
+      <dl class="pa">
+        <dt>Credit risk</dt><dd>Paperless loan-sanctioning platform on SageMaker and Redshift: 92% precision on high-risk borrowers, contributing to a 17% drop in bad credit.</dd>
+        <dt>Recommender</dt><dd>Hybrid collaborative and content-based model on PySpark and Databricks for a financial-services client: customer retention up 8.2%.</dd>
+        <dt>Vision</dt><dd>YOLOv3 and OCR pipeline on Azure for healthcare lab documents: processing cut from about a day to 2–3 hours.</dd>
+      </dl>
+      <div class="tags"><span>Credit risk</span><span>Recommender systems</span><span>Computer vision</span><span>PySpark</span><span>AWS</span><span>Azure</span></div>
+    </div>
+    <aside class="side">
+      <h4>Lab-document processing time</h4>
+      <div class="bars" id="ocr"></div>
+    </aside>
+  </article>
+</div></section>
+
+<style>
+.panelband{background:var(--panel)}
+.cols{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px 56px}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 20px;padding:12px 0;border-top:1px solid var(--rule)}
+.tl .d{font-size:14px;color:var(--mute);white-space:nowrap;padding-top:2px;min-width:8.5em}
+.tl b{display:block}
+.tl span{color:var(--mute);font-size:15px}
+dl.sk{margin:0}
+dl.sk dt{font-weight:600;margin-top:12px}
+dl.sk dd{margin:2px 0 0;color:var(--mute)}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}.tl li{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band sec panelband" id="about"><div class="wrap cols">
+  <div>
+    <h2>Experience</h2>
+    <ol class="tl">
+      <li><span class="d">2024 – present</span><div><b>CVS Health</b><span>Data Scientist, PBM Pricing Analytics</span></div></li>
+      <li><span class="d">2023 – 2024</span><div><b>AlixPartners</b><span>Senior Data Analyst, Strategic Finance</span></div></li>
+      <li><span class="d">2022</span><div><b>McKinsey &amp; Company</b><span>Data Science Co-op, Product Analytics</span></div></li>
+      <li><span class="d">2019 – 2021</span><div><b>Markytics</b><span>Data Scientist</span></div></li>
+    </ol>
+    <h2 style="margin-top:32px">Education</h2>
+    <ol class="tl">
+      <li><span class="d">2023</span><div><b>Northeastern University, Boston</b><span>MS, Data Science</span></div></li>
+      <li><span class="d">2019</span><div><b>University of Mumbai</b><span>BE, Computer Engineering</span></div></li>
+    </ol>
+  </div>
+  <div>
+    <h2>Tools</h2>
+    <dl class="sk">
+      <dt>Optimization</dt><dd>Mixed-integer and linear programming, Gurobi, CPLEX, simulation</dd>
+      <dt>Machine learning</dt><dd>scikit-learn, TensorFlow, NLP, deep learning, anomaly detection, forecasting, recommender systems, computer vision</dd>
+      <dt>Generative AI</dt><dd>LLMs, LangGraph, multi-agent systems, tool calling, LLM evaluation, human-in-the-loop workflows</dd>
+      <dt>Data and cloud</dt><dd>Python, SQL, PySpark, BigQuery, Snowflake, Databricks, dbt, GCP Vertex AI, AWS SageMaker, Azure ML</dd>
+      <dt>Apps</dt><dd>FastAPI, Streamlit, REST APIs, Tableau, Looker</dd>
+    </dl>
+  </div>
+</div></section>
+</main>
+
+<style>
+.foot{background:var(--night);color:var(--nink)}
+.foot .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px 48px;align-items:end}
+.foot h2{font-size:clamp(28px,3.4vw,40px)}
+.foot p{margin:10px 0 0;color:var(--nmute)}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.foot a{color:var(--nink);font-weight:500;display:inline-block;padding:8px 0}
+@media(max-width:760px){.foot .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<footer class="band foot" id="contact"><div class="wrap">
+  <div>
+    <h2>Hiring in data science, ML or AI?</h2>
+    <p>Open to roles across data science, applied ML, LLM and agent systems, optimization and decision science. Based in Boston, open to relocation.</p>
+  </div>
+  <ul>
+    <li><a href="mailto:kushal.patil4587@gmail.com">kushal.patil4587@gmail.com</a></li>
+    <li><a href="https://www.linkedin.com/in/kushal-patil-63764610a/">LinkedIn</a></li>
+    <li><a href="https://github.com/KushalPatil">GitHub</a></li>
+  </ul>
+</div></footer>
+
+<script>
+{
+  const $=id=>document.getElementById(id);
+  const flow=(el,steps)=>{el.innerHTML=steps.map((s,i)=>(i?'<span class="ar" aria-hidden="true">→</span>':'')+`<span class="st ${s[1]}">${s[0]}</span>`).join('')};
+  flow($('flow'),[["Setup","ai"],["Debug","ai"],["Review","ai"],["Human approval","hu"],["Execution","ai"],["Gurobi","" ]]);
+  const marks=(n,cls)=>`<div class="row ${cls}">${Array.from({length:52},(_,i)=>`<i class="${(cls==='now'||i%13===0)?'on':''}"></i>`).join('')}</div>`;
+  $('cad').innerHTML=`<span>Quarterly</span>${marks(4,'')}<span>Weekly</span>${marks(52,'now')}`;
+  const bars=(el,rows)=>{const mx=Math.max(...rows.map(r=>r[1]));el.innerHTML=rows.map(r=>`<span>${r[0]}</span><div class="t"><b class="${r[3]||''}" style="width:${(r[1]/mx*100).toFixed(1)}%"></b></div><span class="v">${r[2]}</span>`).join('')};
+  bars($('setup'),[["Analyst",120,"~2 h"],["Agent",15,"~15 min","hot"]]);
+  bars($('mck'),[["Manual routing",67,"−67%","hot"],["Resolution time",21,"−21%","hot"]]);
+  bars($('ocr'),[["Before",24,"~1 day"],["After",2.5,"2–3 h","hot"]]);
+  $('g10').innerHTML=Array.from({length:10},(_,i)=>`<i class="${i<6?'on':''}"></i>`).join('');
+
+  const s=$('ps'),ang=$('ang'),out=$('angout');
+  const poly=[[.05,.14],[.04,.62],[.22,.9],[.62,.94],[.94,.62],[.9,.2],[.55,.05]];
+  const inside=(x,y)=>{let k=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const [xi,yi]=poly[i],[xj,yj]=poly[j];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)k=!k}return k};
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let raf=0,first=true;
+  const draw=(animate)=>{
+    cancelAnimationFrame(raf);
+    const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+    const m=W<520?20:30,X=x=>m+x*(W-2*m),Y=y=>H-m-y*(H-2*m);
+    const step=W<520?18:24,nx=Math.floor((W-2*m)/step),ny=Math.floor((H-2*m)/step);
+    const a=(+ang.value)*Math.PI/180,cx=Math.cos(a),cy=Math.sin(a);
+    out.textContent=`direction ${ang.value}°`;
+    let pts=[],best=null,bv=-Infinity;
+    for(let i=0;i<=nx;i++)for(let j=0;j<=ny;j++){const x=i/nx,y=j/ny;if(inside(x,y)){const px=X(x),py=Y(y),v=cx*px-cy*py;pts.push([px,py]);if(v>bv){bv=v;best=[px,py]}}}
+    const sx=cx,sy=-cy,ux=-sy,uy=sx,L=Math.hypot(W,H);
+    const line=(px,py)=>`M${px-ux*L},${py-uy*L}L${px+ux*L},${py+uy*L}`;
+    const [bx,by]=best;
+    const right=bx<W*.6,lx=right?bx+14:bx-14,ly=by<40?by+28:by-16;
+    s.innerHTML=`<defs><clipPath id="cp"><rect width="${W}" height="${H}"/></clipPath></defs>
+      <polygon points="${poly.map(p=>X(p[0])+','+Y(p[1])).join(' ')}" fill="rgba(127,182,209,.10)" stroke="#7fb6d1" stroke-width="1.5"/>
+      ${pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="${W<520?1.8:2.2}" fill="#7fb6d1" opacity=".6"/>`).join('')}
+      <line x1="${bx}" y1="${by}" x2="${bx+sx*46}" y2="${by+sy*46}" stroke="#ff5a4f" stroke-width="2"/>
+      <path id="obj" d="${line(bx,by)}" stroke="#ff5a4f" stroke-width="1.6" stroke-dasharray="6 5" clip-path="url(#cp)" fill="none"/>
+      <circle cx="${bx}" cy="${by}" r="8" fill="#ff5a4f"/>
+      <text x="${lx}" y="${ly}" text-anchor="${right?'start':'end'}" font-weight="600">optimal integer solution</text>
+      ${W>=520?`<text x="${X(.08)}" y="${Y(.04)}" fill="#9fb3bd">feasible region: guarantees, contracts, regulation</text>`:''}`;
+    if(reduce||!animate)return;
+    const o=s.querySelector('#obj'),t0=performance.now(),D=1500,back=Math.min(W,H)*.6;
+    const tick=t=>{const k=Math.min(1,(t-t0)/D),e=1-(1-k)**3,d=(1-e)*back;o.setAttribute('d',line(bx-sx*d,by-sy*d));if(k<1)raf=requestAnimationFrame(tick)};
+    raf=requestAnimationFrame(tick);
+  };
+  const ro=new ResizeObserver(()=>{draw(first);first=false});ro.observe(s);
+  ang.addEventListener('input',()=>draw(false));
+}
+</script>
+<script>
+{
+  const $=id=>document.getElementById(id);
+  const f2=n=>'$'+n.toFixed(2),fm=n=>n>=1e9?'$'+(n/1e9).toFixed(2)+'B':'$'+(n/1e6).toFixed(1)+'M';
+  const ids=['acq','mk','df','pf','vol'];
+  const C=['#2e6f8e','#5b9bb8','#5f6b74','#e3120b'];
+  const calc=()=>{
+    const a=+$('acq').value,m=+$('mk').value,d=+$('df').value,p=+$('pf').value,v=+$('vol').value;
+    $('acqo').textContent=f2(a);$('mko').textContent=m+'%';$('dfo').textContent=f2(d);$('pfo').textContent=f2(p);$('volo').textContent=v+'M';
+    const mk=a*m/100,parts=[['Acquisition cost',a],['Markup',mk],['Dispensing fee',d],['PBM fee',p]],tot=a+mk+d+p;
+    $('stk').innerHTML=parts.map((q,i)=>{const w=q[1]/tot*100;return `<div style="width:${w}%;background:${C[i]}">${w>12?f2(q[1]):''}</div>`}).join('');
+    $('key').innerHTML=parts.map((q,i)=>`<span><i style="background:${C[i]}"></i>${q[0]} ${f2(q[1])}</span>`).join('');
+    $('cp').textContent=f2(tot);$('ph').textContent=f2(mk+d);$('pb').textContent=f2(p);
+    $('yr').innerHTML=`Across <b>${v}M</b> claims a year: clients pay <b>${fm(tot*v*1e6)}</b>, pharmacies earn <b>${fm((mk+d)*v*1e6)}</b> above drug cost, the PBM earns <b>${fm(p*v*1e6)}</b>.`;
+  };
+  ids.forEach(i=>$(i).addEventListener('input',calc));
+  document.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',()=>{b.dataset.p.split(',').forEach((x,i)=>$(ids[i]).value=x);calc()}));
+  calc();
+
+}
+</script>
+</body>
+</html>
